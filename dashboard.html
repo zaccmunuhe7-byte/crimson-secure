@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Crimson Access Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            300: '#fca5a5',
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300">
+    
+    <app-navbar></app-navbar>
+
+    <main class="pt-20 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- Welcome Section -->
+        <div class="mb-8 animate-fade-in">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Welcome back, <span id="userName" class="text-primary-600 dark:text-primary-400">User</span>!</h1>
+            <p class="text-gray-600 dark:text-gray-400">Here's what's happening with your account today.</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="p-3 bg-primary-100 dark:bg-primary-900/30 rounded-lg">
+                        <i data-feather="activity" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <span class="text-sm font-medium text-green-600 dark:text-green-400 flex items-center gap-1">
+                        <i data-feather="trending-up" class="w-4 h-4"></i> +12%
+                    </span>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white">24.5k</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Total Views</p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+                        <i data-feather="users" class="w-6 h-6 text-blue-600 dark:text-blue-400"></i>
+                    </div>
+                    <span class="text-sm font-medium text-green-600 dark:text-green-400 flex items-center gap-1">
+                        <i data-feather="trending-up" class="w-4 h-4"></i> +5%
+                    </span>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white">1,234</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Active Users</p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="p-3 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
+                        <i data-feather="dollar-sign" class="w-6 h-6 text-purple-600 dark:text-purple-400"></i>
+                    </div>
+                    <span class="text-sm font-medium text-red-600 dark:text-red-400 flex items-center gap-1">
+                        <i data-feather="trending-down" class="w-4 h-4"></i> -2%
+                    </span>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white">$12,345</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Revenue</p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="p-3 bg-amber-100 dark:bg-amber-900/30 rounded-lg">
+                        <i data-feather="alert-circle" class="w-6 h-6 text-amber-600 dark:text-amber-400"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-600 dark:text-gray-400">0 new</span>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white">3</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Pending Issues</p>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Recent Activity</h2>
+                <button class="text-sm text-primary-600 dark:text-primary-400 hover:underline">View all</button>
+            </div>
+            <div class="divide-y divide-gray-200 dark:divide-gray-700">
+                <div class="px-6 py-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                        <i data-feather="check" class="w-5 h-5 text-green-600 dark:text-green-400"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">Successfully logged in</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Just now</p>
+                    </div>
+                </div>
+                <div class="px-6 py-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                        <i data-feather="file" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">Updated profile information</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">2 hours ago</p>
+                    </div>
+                </div>
+                <div class="px-6 py-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
+                        <i data-feather="settings" class="w-5 h-5 text-purple-600 dark:text-purple-400"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">Changed security settings</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">1 day ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <button class="p-6 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl text-white shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 text-left group">
+                <i data-feather="plus-circle" class="w-8 h-8 mb-3 group-hover:scale-110 transition-transform"></i>
+                <h3 class="font-semibold text-lg">Create New Project</h3>
+                <p class="text-primary-100 text-sm mt-1">Start a new workspace</p>
+            </button>
+            
+            <button class="p-6 bg-white dark:bg-gray-800 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-primary-500 dark:hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-all text-left group">
+                <i data-feather="upload" class="w-8 h-8 mb-3 group-hover:scale-110 transition-transform"></i>
+                <h3 class="font-semibold text-lg">Upload Files</h3>
+                <p class="text-sm mt-1 text-gray-500">Drag & drop supported</p>
+            </button>
+
+            <button class="p-6 bg-white dark:bg-gray-800 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-primary-500 dark:hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-all text-left group">
+                <i data-feather="help-circle" class="w-8 h-8 mb-3 group-hover:scale-110 transition-transform"></i>
+                <h3 class="font-semibold text-lg">Get Help</h3>
+                <p class="text-sm mt-1 text-gray-500">Contact support team</p>
+            </button>
+        </div>
+    </main>
+
+    <script src="components/app-navbar.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Check auth
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = 'index.html';
+        } else {
+            const email = localStorage.getItem('userEmail') || 'User';
+            document.getElementById('userName').textContent = email.split('@')[0];
+        }
+        feather.replace();
+    </script>
+</body>
+</html>
